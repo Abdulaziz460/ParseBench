@@ -13,3 +13,15 @@ dependencies = [
 
 [project.scripts]
 annotator = "serve:main"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.13.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.4.22",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.13.0/8a6806a8-5fd4-4749-8a0d-cb2739fad2cd/ac34d26f-edf6-41e8-80ec-8e416c9bec8e/anyio-4.13.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.4.22/c7026eb2-6406-47e5-8c71-304fc74a7eb4/a35e001f-11bd-4967-9605-dcb6c1c73222/certifi-2026.4.22-py3-none-any.whl" }
